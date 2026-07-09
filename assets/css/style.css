@@ -1,4 +1,7 @@
 
+
+
+
    
         :root {
             --primary-purple: #6C2BD9;
@@ -384,9 +387,7 @@
 
 
 
-        /* =========================================================================
-   1. ARCHITECTURAL ROOT DESIGN SYSTEM DEFINITIONS
-   ========================================================================= */
+      
 :root {
     --brand-purple: #6C2BD9;
     --brand-purple-rgb: 108, 43, 217;
@@ -647,6 +648,7 @@ body {
     max-width: 82px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     transition: var(--transition-premium);
@@ -736,4 +738,57 @@ body {
     .slider-arrow-btn {
         display: none !important; /* Touch Native Swipe on mobile ecosystem */
     }
+}
+
+
+
+
+
+/* Custom Styles for Side Drawer */
+.premium-cart-drawer {
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1) !important;
+}
+
+.bg-soft-success {
+    background-color: rgba(12, 131, 31, 0.08) !important;
+}
+
+.fs-xs { font-size: 0.65rem; }
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.fw-extrabold { font-weight: 800; }
+
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+
+/* Animations Matrix */
+.drawer-item-card {
+    transition: all 0.2s ease-in-out;
+}
+.drawer-item-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04) !important;
+}
+
+@keyframes truckDrive {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(3px); }
+}
+.animated-truck {
+    animation: truckDrive 2s infinite ease-in-out;
+}
+
+
+
+.offcanvas{
+    z-index: 9999 !important;
+}
+
+.offcanvas-backdrop{
+    z-index: 9998 !important;
 }

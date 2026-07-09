@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAURIM | Premium Quick-Commerce Grocery</title>
     <meta name="description" content="Experience premium grocery delivery in 10 minutes. Fresh produce, organic essentials, and gourmet treats delivered right to your doorstep.">
-    
+
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- CSS Frameworks & Plugins -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
@@ -18,233 +19,396 @@
     <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
+
 <body>
 
     <!-- Header / Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
-           </nav>
+    </nav>
 
     <!-- Main Content Container -->
     <main class="container">
 
-       
-    
-    
-    <header class="main-header sticky-top">
-        <div class="container-fluid px-lg-5 px-3 h-100">
-            <div class="row align-items-center h-100 g-2">
-                
-                <div class="col-auto d-flex align-items-center gap-3">
-                    <a href="#" class="brand-logo text-decoration-none">
-                        <span>SAU</span><span class="accent-text">RIM</span>
-                    </a>
-                    
-                    <div class="location-widget d-flex align-items-center" role="button" aria-label="Select Delivery Location">
-                        <div class="location-icon-box">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <div class="location-text ms-2 d-none d-sm-block">
-                            <div class="loc-title">Deliver to</div>
-                            <div class="loc-current text-truncate">Select Location <i class="fa-solid fa-chevron-down ms-1 style-arrow"></i></div>
+
+
+
+        <header class="main-header sticky-top">
+            <div class="container-fluid px-lg-5 px-3 h-100">
+                <div class="row align-items-center h-100 g-2">
+
+                    <div class="col-auto d-flex align-items-center gap-3">
+                        <a href="#" class="brand-logo text-decoration-none">
+                            <span>SAU</span><span class="accent-text">RIM</span>
+                        </a>
+
+                        <div class="location-widget d-flex align-items-center" role="button" aria-label="Select Delivery Location">
+                            <div class="location-icon-box">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="location-text ms-2 d-none d-sm-block">
+                                <div class="loc-title">Deliver to</div>
+                                <div class="loc-current text-truncate">Select Location <i class="fa-solid fa-chevron-down ms-1 style-arrow"></i></div>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="col col-lg-6 mx-lg-auto order-3 order-lg-2 mt-2 mt-lg-0">
-                    <div class="search-bar-container">
-                        <i class="fa-solid fa-magnifying-glass search-bar-icon"></i>
-                        <input 
-                            type="text" 
-                            id="dynamic-search" 
-                            class="search-bar-input" 
-                            aria-label="Search items or departments"
-                            autocomplete="off"
-                        >
-                    </div>
-                </div>
-
-                <div class="col-auto ms-auto order-2 order-lg-3 d-flex align-items-center gap-2 gap-sm-3">
-                    <button class="header-action-btn" aria-label="User Account Profile">
-                        <i class="fa-regular fa-user"></i>
-                        <span class="btn-label d-none d-md-inline">Profile</span>
-                    </button>
-                    
-                    <button class="header-action-btn cart-premium-btn" aria-label="View Shopping Cart Bag">
-                        <div class="cart-icon-wrapper">
-                            <i class="fa-solid fa-bag-shopping"></i>
-                            <span class="cart-badge-counter">3</span>
+                    <div class="col col-lg-6 mx-lg-auto order-3 order-lg-2 mt-2 mt-lg-0">
+                        <div class="search-bar-container">
+                            <i class="fa-solid fa-magnifying-glass search-bar-icon"></i>
+                            <input
+                                type="text"
+                                id="dynamic-search"
+                                class="search-bar-input"
+                                aria-label="Search items or departments"
+                                autocomplete="off">
                         </div>
-                        <span class="btn-label d-none d-md-inline">Cart</span>
-                    </button>
-                </div>
+                    </div>
 
+                    <div class="col-auto ms-auto order-2 order-lg-3 d-flex align-items-center gap-2 gap-sm-3">
+                        <button class="header-action-btn" aria-label="User Account Profile">
+                            <i class="fa-regular fa-user"></i>
+                            <span class="btn-label d-none d-md-inline">Profile</span>
+                        </button>
+
+<a href="#"
+   class="position-relative text-success"
+   data-bs-toggle="offcanvas"
+   data-bs-target="#quickKartCartDrawer">
+
+    <i class="fa-solid fa-bag-shopping fs-4"></i>
+    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">2</span>
+</a>
             </div>
-        </div>
-    </header>
 
-    <nav class="category-navigation-bar">
-        <div class="container-fluid px-lg-5 px-2 position-relative">
+                </div>
+            </div>
+        </header>
+
+
+
+
+
+
+
+
+ <!-- SIDE CART DRAWER (OFFCANVAS POPUP) -->
+<div class="offcanvas offcanvas-end border-0 shadow-lg premium-cart-drawer" tabindex="-1" id="quickKartCartDrawer" aria-labelledby="quickKartCartDrawerLabel" style="width: 420px;">
+    
+    <!-- DRAWER HEADER -->
+    <div class="offcanvas-header border-bottom py-3 px-4 bg-white sticky-top">
+        <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-bag-shopping text-success fs-4"></i>
+            <h5 class="offcanvas-title fw-bold text-dark" id="quickKartCartDrawerLabel">My Basket</h5>
+            <span class="badge bg-soft-success text-success rounded-pill px-2 py-1 text-xs" id="drawerCartCount">2 Items</span>
+        </div>
+        <button type="button" class="btn-close text-reset shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <!-- DRAWER BODY (SCROLLABLE) -->
+    <div class="offcanvas-body p-0 bg-light d-flex flex-column justify-content-between">
+        
+        <div class="drawer-scrollable-content p-3">
             
-            <button class="slider-arrow-btn arrow-left" id="slide-left-trigger" aria-label="Scroll Categories Left">
-                <i class="fa-solid fa-chevron-left"></i>
-            </button>
+            <!-- FREE DELIVERY PROGRESS BAR -->
+            <div class="card border-0 shadow-xs rounded-3 p-3 mb-3 bg-white">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="fa-solid fa-truck-fast text-warning animated-truck"></i>
+                    <span class="text-xs fw-semibold text-dark" id="drawerProgressText">
+                        Add <strong>₹150</strong> more for <strong>FREE Delivery</strong>
+                    </span>
+                </div>
+                <div class="progress rounded-pill" style="height: 6px;">
+                    <div class="progress-bar bg-success rounded-pill" id="drawerProgressBar" role="progressbar" style="width: 75%"></div>
+                </div>
+            </div>
 
-            <div class="category-slider-viewport" id="category-viewport">
+            <!-- DYNAMIC CART ITEMS CONTAINER -->
+            <div class="d-flex flex-column gap-2" id="drawerCartItems">
                 
-                <div class="category-card-item active">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=80&q=80" alt="All Categories">
+                <!-- Item Card 1 -->
+                <div class="card border-0 shadow-xs rounded-3 p-3 bg-white drawer-item-card" data-product-id="101">
+                    <div class="d-flex align-items-start gap-3">
+                        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=100&auto=format&fit=crop&q=60" alt="Mustard Oil" class="img-fluid rounded border p-1" style="width: 60px; height: 60px; object-fit: cover;">
+                        <div class="flex-grow-1">
+                            <h6 class="fw-bold text-dark text-sm mb-0 text-truncate-2">Fortune Premium Kachi Ghani Pure Mustard Oil</h6>
+                            <span class="text-muted text-xs d-block mb-1">1 L</span>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <div>
+                                    <span class="fw-extrabold text-dark text-sm drawer-item-price" data-unit-price="175">₹350</span>
+                                    <span class="text-muted text-decoration-line-through text-xs ms-1">₹390</span>
+                                </div>
+                                
+                                <!-- Compact Quantity Controller -->
+                                <div class="quantity-selector-drawer d-flex align-items-center bg-light rounded-pill p-1 border">
+                                    <button class="btn btn-sm rounded-circle bg-white shadow-xs p-0 d-flex align-items-center justify-content-center drawer-qty-minus" style="width:24px; height:24px;"><i class="fa-solid fa-minus fs-xs text-muted"></i></button>
+                                    <span class="fw-bold px-2 text-dark text-xs current-drawer-qty">2</span>
+                                    <button class="btn btn-sm rounded-circle bg-white shadow-xs p-0 d-flex align-items-center justify-content-center drawer-qty-plus" style="width:24px; height:24px;"><i class="fa-solid fa-plus fs-xs text-success"></i></button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <span class="category-title-text">All</span>
                 </div>
 
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=80&q=80" alt="Cafe Essentials">
+                <!-- Item Card 2 -->
+                <div class="card border-0 shadow-xs rounded-3 p-3 bg-white drawer-item-card" data-product-id="102">
+                    <div class="d-flex align-items-start gap-3">
+                        <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=100&auto=format&fit=crop&q=60" alt="Mangoes" class="img-fluid rounded border p-1" style="width: 60px; height: 60px; object-fit: cover;">
+                        <div class="flex-grow-1">
+                            <h6 class="fw-bold text-dark text-sm mb-0 text-truncate-2">Fresh Alphonso Mangoes (Devgad)</h6>
+                            <span class="text-muted text-xs d-block mb-1">1 kg</span>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <div>
+                                    <span class="fw-extrabold text-dark text-sm drawer-item-price" data-unit-price="350">₹350</span>
+                                    <span class="text-muted text-decoration-line-through text-xs ms-1">₹450</span>
+                                </div>
+                                <div class="quantity-selector-drawer d-flex align-items-center bg-light rounded-pill p-1 border">
+                                    <button class="btn btn-sm rounded-circle bg-white shadow-xs p-0 d-flex align-items-center justify-content-center drawer-qty-minus" style="width:24px; height:24px;"><i class="fa-solid fa-minus fs-xs text-muted"></i></button>
+                                    <span class="fw-bold px-2 text-dark text-xs current-drawer-qty">1</span>
+                                    <button class="btn btn-sm rounded-circle bg-white shadow-xs p-0 d-flex align-items-center justify-content-center drawer-qty-plus" style="width:24px; height:24px;"><i class="fa-solid fa-plus fs-xs text-success"></i></button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <span class="category-title-text">Cafe</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=80&q=80" alt="Home Decor">
-                    </div>
-                    <span class="category-title-text">Home</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1531525645387-7f14be1bdbbd?auto=format&fit=crop&w=80&q=80" alt="Kids Toys">
-                    </div>
-                    <span class="category-title-text">Toys</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1610348725531-843dff14692a?auto=format&fit=crop&w=80&q=80" alt="Fresh Farm Greens">
-                    </div>
-                    <span class="category-title-text">Fresh</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=80&q=80" alt="Electronics Gear">
-                    </div>
-                    <span class="category-title-text">Electronics</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=80&q=80" alt="Smartphones">
-                    </div>
-                    <span class="category-title-text">Mobiles</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=80&q=80" alt="Cosmetics Beauty">
-                    </div>
-                    <span class="category-title-text">Beauty</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=80&q=80" alt="Fashion Apparels">
-                    </div>
-                    <span class="category-title-text">Fashion</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1574316071802-0d684efa7bf5?auto=format&fit=crop&w=80&q=80" alt="Fruits & Veggies">
-                    </div>
-                    <span class="category-title-text">Fruits & Vegetables</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=80&q=80" alt="Dairy Essentials">
-                    </div>
-                    <span class="category-title-text">Dairy, Bread & Eggs</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=80&q=80" alt="Flour and Grains">
-                    </div>
-                    <span class="category-title-text">Atta, Rice & Dals</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=80&q=80" alt="Meat Slices">
-                    </div>
-                    <span class="category-title-text">Meat, Fish & Eggs</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=80&q=80" alt="Spices">
-                    </div>
-                    <span class="category-title-text">Masala & Dry Fruits</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=80&q=80" alt="Sauces Bottles">
-                    </div>
-                    <span class="category-title-text">Breakfast & Sauces</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1621972750749-0fbb1abb7736?auto=format&fit=crop&w=80&q=80" alt="Packaged Munchies">
-                    </div>
-                    <span class="category-title-text">Packaged Food</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=80&q=80" alt="Warm Coffee Brew">
-                    </div>
-                    <span class="category-title-text">Tea, Coffee & More</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=80&q=80" alt="Frozen Confections">
-                    </div>
-                    <span class="category-title-text">Ice Cream</span>
-                </div>
-
-                <div class="category-card-item">
-                    <div class="category-image-box">
-                        <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=80&q=80" alt="Frozen Oven Pizza">
-                    </div>
-                    <span class="category-title-text">Frozen Food</span>
                 </div>
 
             </div>
 
-            <button class="slider-arrow-btn arrow-right" id="slide-right-trigger" aria-label="Scroll Categories Right">
-                <i class="fa-solid fa-chevron-right"></i>
-            </button>
+            <!-- BILL DETAILS CARD -->
+            <div class="card border-0 shadow-xs rounded-3 p-3 mt-3 bg-white">
+                <h6 class="fw-bold text-dark text-sm mb-3">Bill Details</h6>
+                <div class="d-flex flex-column gap-2 border-bottom pb-2 mb-2">
+                    <div class="d-flex justify-content-between text-xs text-muted">
+                        <span>Item Total</span>
+                        <span id="drawerSubtotal">₹700</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-xs text-success">
+                        <span>Product Discount</span>
+                        <span id="drawerDiscount">-₹140</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-xs text-muted">
+                        <span>Delivery Partner Fee</span>
+                        <span>₹35</span>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center text-dark fw-bold text-sm">
+                    <span>Grand Total</span>
+                    <span id="drawerGrandTotal">₹595</span>
+                </div>
+            </div>
 
         </div>
-    </nav>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- STICKY FOOTER IN DRAWER -->
+        <div class="p-3 bg-white border-top shadow-sm sticky-bottom">
+            <div class="d-flex align-items-center justify-content-between mb-2 px-1">
+                <div>
+                   <span class="text-muted d-block" style="font-size:10px; text-transform:uppercase;">
+    Total To Pay
+</span>
+                    <span class="fw-extrabold text-dark fs-5" id="drawerFooterTotal">₹595</span>
+                </div>
+                <div class="text-end">
+                    <span class="badge bg-soft-success text-success text-xs font-bold px-2 py-1">Saved ₹140!</span>
+                </div>
+            </div>
+            <button class="btn btn-success w-100 py-2-5 rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" id="drawerCheckoutBtn">
+                Proceed to Checkout <i class="fa-solid fa-chevron-right fs-xs"></i>
+            </button>
+        </div>
+
+    </div>
     
-    <script src="/assets/js/app.js"></script>
+</div>   
+ 
     
-    
-    
-    
-    
-    
-    
-    
-    <!-- Hero Promotional Section -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <nav class="category-navigation-bar">
+            <div class="container-fluid px-lg-5 px-2 position-relative">
+
+                <button class="slider-arrow-btn arrow-left" id="slide-left-trigger" aria-label="Scroll Categories Left">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="category-slider-viewport" id="category-viewport">
+
+                    <div class="category-card-item active">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=80&q=80" alt="All Categories">
+                        </div>
+                        <span class="category-title-text">All</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=80&q=80" alt="Cafe Essentials">
+                        </div>
+                        <span class="category-title-text">Cafe</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=80&q=80" alt="Home Decor">
+                        </div>
+                        <span class="category-title-text">Home</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1531525645387-7f14be1bdbbd?auto=format&fit=crop&w=80&q=80" alt="Kids Toys">
+                        </div>
+                        <span class="category-title-text">Toys</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1610348725531-843dff14692a?auto=format&fit=crop&w=80&q=80" alt="Fresh Farm Greens">
+                        </div>
+                        <span class="category-title-text">Fresh</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=80&q=80" alt="Electronics Gear">
+                        </div>
+                        <span class="category-title-text">Electronics</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=80&q=80" alt="Smartphones">
+                        </div>
+                        <span class="category-title-text">Mobiles</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=80&q=80" alt="Cosmetics Beauty">
+                        </div>
+                        <span class="category-title-text">Beauty</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=80&q=80" alt="Fashion Apparels">
+                        </div>
+                        <span class="category-title-text">Fashion</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1574316071802-0d684efa7bf5?auto=format&fit=crop&w=80&q=80" alt="Fruits & Veggies">
+                        </div>
+                        <span class="category-title-text">Fruits & Vegetables</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=80&q=80" alt="Dairy Essentials">
+                        </div>
+                        <span class="category-title-text">Dairy, Bread & Eggs</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=80&q=80" alt="Flour and Grains">
+                        </div>
+                        <span class="category-title-text">Atta, Rice & Dals</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=80&q=80" alt="Meat Slices">
+                        </div>
+                        <span class="category-title-text">Meat, Fish & Eggs</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=80&q=80" alt="Spices">
+                        </div>
+                        <span class="category-title-text">Masala & Dry Fruits</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=80&q=80" alt="Sauces Bottles">
+                        </div>
+                        <span class="category-title-text">Breakfast & Sauces</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1621972750749-0fbb1abb7736?auto=format&fit=crop&w=80&q=80" alt="Packaged Munchies">
+                        </div>
+                        <span class="category-title-text">Packaged Food</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=80&q=80" alt="Warm Coffee Brew">
+                        </div>
+                        <span class="category-title-text">Tea, Coffee & More</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=80&q=80" alt="Frozen Confections">
+                        </div>
+                        <span class="category-title-text">Ice Cream</span>
+                    </div>
+
+                    <div class="category-card-item">
+                        <div class="category-image-box">
+                            <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=80&q=80" alt="Frozen Oven Pizza">
+                        </div>
+                        <span class="category-title-text">Frozen Food</span>
+                    </div>
+
+                </div>
+
+                <button class="slider-arrow-btn arrow-right" id="slide-right-trigger" aria-label="Scroll Categories Right">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+        </nav>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script src="/assets/js/app.js"></script>
+
+
+
+
+
+
+
+
+        <!-- Hero Promotional Section -->
         <section class="hero-slider-container">
             <div class="swiper heroSwiper">
                 <div class="swiper-wrapper">
@@ -299,7 +463,7 @@
                     <h2 class="section-title">Explore by Department</h2>
                 </div>
             </div>
-            
+
             <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-4">
                 <!-- Cat item -->
                 <div class="col" data-aos="fade-up" data-aos-delay="50">
@@ -583,12 +747,24 @@
             </div>
             <div class="swiper brandSwiper py-3">
                 <div class="swiper-wrapper align-items-center">
-                    <div class="swiper-slide text-center"><h4 class="fw-bold text-muted opacity-50">ORGANIC INDIA</h4></div>
-                    <div class="swiper-slide text-center"><h4 class="fw-bold text-muted opacity-50">EPIGAMIA</h4></div>
-                    <div class="swiper-slide text-center"><h4 class="fw-bold text-muted opacity-50">BLUE TOKAI</h4></div>
-                    <div class="swiper-slide text-center"><h4 class="fw-bold text-muted opacity-50">AMUL PREMIUM</h4></div>
-                    <div class="swiper-slide text-center"><h4 class="fw-bold text-muted opacity-50">WINGREENS</h4></div>
-                    <div class="swiper-slide text-center"><h4 class="fw-bold text-muted opacity-50">NESPRESSO</h4></div>
+                    <div class="swiper-slide text-center">
+                        <h4 class="fw-bold text-muted opacity-50">ORGANIC INDIA</h4>
+                    </div>
+                    <div class="swiper-slide text-center">
+                        <h4 class="fw-bold text-muted opacity-50">EPIGAMIA</h4>
+                    </div>
+                    <div class="swiper-slide text-center">
+                        <h4 class="fw-bold text-muted opacity-50">BLUE TOKAI</h4>
+                    </div>
+                    <div class="swiper-slide text-center">
+                        <h4 class="fw-bold text-muted opacity-50">AMUL PREMIUM</h4>
+                    </div>
+                    <div class="swiper-slide text-center">
+                        <h4 class="fw-bold text-muted opacity-50">WINGREENS</h4>
+                    </div>
+                    <div class="swiper-slide text-center">
+                        <h4 class="fw-bold text-muted opacity-50">NESPRESSO</h4>
+                    </div>
                 </div>
             </div>
         </section>
@@ -633,7 +809,7 @@
                 <span class="premium-badge mb-2">Ecosystem Reviews</span>
                 <h2 class="section-title">What Premium Buyers State</h2>
             </div>
-            
+
             <div class="swiper testimonialSwiper py-3">
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
@@ -847,11 +1023,16 @@
 
     <!-- Premium Custom Layout Functional Control Scripting -->
 
+    // java script linked file
 
+    <script src="/assets/js/app.js"></script>
 
-<script src="/assets/js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/cart.js"></script>
 
 
 
 </body>
+
 </html>
